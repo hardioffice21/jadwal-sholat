@@ -3,51 +3,218 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jadwal Sholat Digital - Masjid Al-Hidayah</title>
+    <title>Jadwal Sholat Digital - Masjid Ar Rohim</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #e3f2fd; color: #333; padding: 10px; display: flex; flex-direction: column; align-items: center; }
-        
-        /* Header & Info Masjid */
-        .header { width: 100%; max-width: 800px; background: white; border-radius: 15px; padding: 15px; margin-bottom: 15px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-        .nama-masjid { font-size: 24px; font-weight: bold; color: #0d47a1; }
-        .alamat-masjid { font-size: 14px; color: #555; margin-top: 5px; }
+        /* Mengambil Font Google agar lebih estetik */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Poppins:wght@300;400;600;700&display=swap');
 
-        /* Jam Utama & Countdown */
-        .main-display { width: 100%; max-width: 800px; display: flex; flex-direction: column; gap: 15px; margin-bottom: 15px; }
-        .clock-box { background: white; border-radius: 15px; padding: 20px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); flex: 1; }
-        .clock-box h2 { font-size: 60px; color: #1e88e5; font-weight: bold; }
-        
-        .countdown-box { background: #1e88e5; color: white; border-radius: 15px; padding: 15px; text-align: center; font-size: 18px; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-        
-        /* Hadits / Running Text */
-        .hadits-box { width: 100%; max-width: 800px; background: #fff; border-left: 5px solid #1e88e5; padding: 15px; border-radius: 5px; margin-bottom: 20px; font-style: italic; font-size: 14px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); text-align: center;}
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            font-family: 'Poppins', sans-serif; 
+        }
 
-        /* Grid Jadwal Sholat */
-        .jadwal-grid { width: 100%; max-width: 800px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-        @media (max-width: 600px) { .jadwal-grid { grid-template-columns: repeat(2, 1fr); } }
+        body { 
+            /* Menggunakan gambar latar belakang Masjid Nabawi berkualitas tinggi yang estetis */
+            background: linear-gradient(rgba(13, 27, 42, 0.85), rgba(13, 27, 42, 0.85)), 
+                        url('https://images.unsplash.com/photo-1590076215667-873d6f009a80?q=80&w=1600&auto=format&fit=crop') no-repeat center center fixed;
+            background-size: cover;
+            color: #ffffff; 
+            padding: 20px; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            min-height: 100vh;
+        }
         
-        .jadwal-item { background: #1e88e5; color: white; border-radius: 10px; padding: 12px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-        .jadwal-item.active { background: #0d47a1; border: 2px solid #fff; transform: scale(1.03); }
-        .sholat-name { font-size: 14px; text-transform: uppercase; opacity: 0.9; }
-        .sholat-time { font-size: 20px; font-weight: bold; margin-top: 5px; }
+        /* Kaligrafi Bagian Atas */
+        .kaligrafi-top {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 24px;
+            color: #dfb15b; /* Warna emas aesthetic */
+            text-align: center;
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(223, 177, 91, 0.5);
+        }
+        .bismillah {
+            text-align: center;
+            font-size: 26px;
+            color: #dfb15b;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        /* Container Utama dengan Efek Kaca (Glassmorphism) */
+        .header { 
+            width: 100%; 
+            max-width: 850px; 
+            background: rgba(255, 255, 255, 0.08); 
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px; 
+            padding: 20px; 
+            margin-bottom: 20px; 
+            text-align: center; 
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+        .nama-masjid { 
+            font-size: 28px; 
+            font-weight: 700; 
+            color: #dfb15b; 
+            letter-spacing: 1px;
+        }
+        .alamat-masjid { 
+            font-size: 13px; 
+            color: #ccc; 
+            margin-top: 5px; 
+            font-weight: 300;
+        }
+
+        /* Tampilan Jam Utama */
+        .main-display { 
+            width: 100%; 
+            max-width: 850px; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 20px; 
+            margin-bottom: 20px; 
+        }
+        .clock-box { 
+            background: rgba(255, 255, 255, 0.05); 
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px; 
+            padding: 25px; 
+            text-align: center; 
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+        }
+        .clock-box h2 { 
+            font-size: 72px; 
+            color: #ffffff; 
+            font-weight: 700; 
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(255,255,255,0.3);
+            line-height: 1.1;
+        }
         
-        .footer-note { margin-top: 25px; font-weight: bold; color: #c62828; animation: blink 1.5s infinite; text-align: center;}
-        @keyframes blink { 0% {opacity: 1;} 50% {opacity: 0.3;} 100% {opacity: 1;} }
+        .countdown-box { 
+            background: linear-gradient(135deg, #dfb15b, #b3862a); 
+            color: #0d1b2a; 
+            border-radius: 15px; 
+            padding: 15px; 
+            text-align: center; 
+            font-size: 18px; 
+            font-weight: 600; 
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(223, 177, 91, 0.4); 
+        }
+        
+        /* Hadits & Ayat Al-Quran */
+        .hadits-box { 
+            width: 100%; 
+            max-width: 850px; 
+            background: rgba(13, 27, 42, 0.6); 
+            border-top: 2px solid #dfb15b; 
+            border-bottom: 2px solid #dfb15b; 
+            padding: 20px; 
+            border-radius: 10px; 
+            margin-bottom: 25px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        .ayat-arab {
+            font-size: 22px;
+            color: #dfb15b;
+            margin-bottom: 10px;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+        .arti-ayat {
+            font-style: italic; 
+            font-size: 13.5px; 
+            color: #e0e0e0;
+            font-weight: 300;
+            line-height: 1.5;
+        }
+
+        /* Grid Jadwal Sholat Estetik */
+        .jadwal-grid { 
+            width: 100%; 
+            max-width: 850px; 
+            display: grid; 
+            grid-template-columns: repeat(6, 1fr); 
+            gap: 12px; 
+        }
+        @media (max-width: 768px) { .jadwal-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 480px) { .jadwal-grid { grid-template-columns: repeat(2, 1fr); } }
+        
+        .jadwal-item { 
+            background: rgba(255, 255, 255, 0.07); 
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white; 
+            border-radius: 15px; 
+            padding: 15px 10px; 
+            text-align: center; 
+            transition: all 0.4s ease;
+        }
+        /* Style saat jadwal sholat aktif / terdekat */
+        .jadwal-item.active { 
+            background: rgba(223, 177, 91, 0.25); 
+            border: 1px solid #dfb15b; 
+            transform: translateY(-5px); 
+            box-shadow: 0 5px 15px rgba(223, 177, 91, 0.3);
+        }
+        .jadwal-item.active .sholat-name {
+            color: #dfb15b;
+            font-weight: 600;
+        }
+        .sholat-name { 
+            font-size: 13px; 
+            text-transform: uppercase; 
+            color: #ccc;
+            letter-spacing: 1px;
+        }
+        .sholat-time { 
+            font-size: 22px; 
+            font-weight: 700; 
+            margin-top: 5px; 
+            color: #ffffff;
+        }
+        
+        .footer-note { 
+            margin-top: 30px; 
+            font-size: 13px;
+            font-weight: 400; 
+            color: #ff6b6b; 
+            letter-spacing: 1px;
+            text-align: center;
+            background: rgba(255, 107, 107, 0.1);
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 107, 107, 0.2);
+        }
     </style>
 </head>
 <body>
 
+    <div class="kaligrafi-top">🕌 AL-HIIDAYAH</div>
+    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+
     <div class="header">
-        <div class="nama-masjid">Masjid Al-Hidayah</div>
+        <div class="nama-masjid">Masjid AL-HIDAYAH</div>
         <div class="alamat-masjid">Banyurip RT.10/03, Sambungmacan, Sragen</div>
     </div>
 
     <div class="main-display">
         <div class="clock-box">
-            <div style="font-size: 14px; color: #777;">Waktu Setempat</div>
             <h2 id="live-clock">00:00:00</h2>
-            <div id="live-date" style="font-size: 16px; margin-top: 5px; font-weight: 500;">Kamis, 1 Januari 2026</div>
+            <div id="live-date" style="font-size: 15px; margin-top: 8px; color: #dfb15b; font-weight: 400;">Kamis, 1 Januari 2026</div>
         </div>
 
         <div class="countdown-box" id="countdown-display">
@@ -56,7 +223,10 @@
     </div>
 
     <div class="hadits-box">
-        "Apabila anak Adam meninggal dunia maka terputus semua amalnya kecuali 3 orang: shadaqah jariyah, ilmu yang dimanfaatkan orang, atau anak shaleh yang mendoakan orangtuanya." (HR. Muslim)
+        <div class="ayat-arab">اِنَّ الصَّلٰوةَ كَانَتْ عَلَى الْمُؤْمِنِيْنَ كِتٰبًا مَّوْقُوْتًا</div>
+        <div class="arti-ayat">
+            "Sesungguhnya shalat itu adalah fardhu yang ditentukan waktunya atas orang-orang yang beriman." <br><span style="color:#dfb15b; font-size:12px; font-weight:600;">(QS. An-Nisa': 103)</span>
+        </div>
     </div>
 
     <div class="jadwal-grid" id="jadwal-list">
@@ -68,21 +238,20 @@
         <div class="jadwal-item" id="box-isya"><div class="sholat-name">Isya'</div><div class="sholat-time" id="time-isya">18:58</div></div>
     </div>
 
-    <div class="footer-note">Mohon Handphone Dinonaktifkan / Disenyapkan</div>
+    <div class="footer-note">Mohon Handphone Dinonaktifkan Selama Berada di Masjid</div>
 
     <script>
-        // Data Jadwal Sholat Manual (Bisa diganti atau dihubungkan ke API online nantinya)
-        // Disesuaikan dengan data gambar Anda
+        // Data Jadwal Sholat Konstan (Sesuai contoh sirkuit gambar Anda)
         const jadwalSholat = {
             imsak: "04:16",
             subuh: "04:26",
-            dzuhur: "11:30",
+            dzuhur: "12:30",
             ashar: "15:03",
             maghrib: "17:56",
             isya: "18:58"
         };
 
-        // Pasang teks jadwal ke HTML
+        // Inject waktu ke HTML
         document.getElementById('time-imsak').innerText = jadwalSholat.imsak;
         document.getElementById('time-subuh').innerText = jadwalSholat.subuh;
         document.getElementById('time-dzuhur').innerText = jadwalSholat.dzuhur;
@@ -93,22 +262,21 @@
         function updateClockAndCountdown() {
             const now = new Date();
             
-            // 1. Update Jam Realtime
+            // 1. Jalankan Jam Elektronik
             let hours = String(now.getHours()).padStart(2, '0');
             let minutes = String(now.getMinutes()).padStart(2, '0');
             let seconds = String(now.getSeconds()).padStart(2, '0');
             document.getElementById('live-clock').innerText = `${hours}:${minutes}:${seconds}`;
 
-            // Update Tanggal
+            // Format Tanggal Indonesia
             const opsiTanggal = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
             document.getElementById('live-date').innerText = now.toLocaleDateString('id-ID', opsiTanggal);
 
-            // 2. Logika Hitung Mundur (Countdown)
+            // 2. Kalkulasi Waktu Hitung Mundur
             const currentTimeStr = `${hours}:${minutes}`;
             let nextSholatName = "";
             let nextSholatTimeStr = "";
 
-            // Menentukan Sholat Berikutnya
             if (currentTimeStr < jadwalSholat.imsak) { nextSholatName = "Imsak"; nextSholatTimeStr = jadwalSholat.imsak; }
             else if (currentTimeStr < jadwalSholat.subuh) { nextSholatName = "Subuh"; nextSholatTimeStr = jadwalSholat.subuh; }
             else if (currentTimeStr < jadwalSholat.dzuhur) { nextSholatName = "Dzuhur"; nextSholatTimeStr = jadwalSholat.dzuhur; }
@@ -116,43 +284,39 @@
             else if (currentTimeStr < jadwalSholat.maghrib) { nextSholatName = "Maghrib"; nextSholatTimeStr = jadwalSholat.maghrib; }
             else if (currentTimeStr < jadwalSholat.isya) { nextSholatName = "Isya'"; nextSholatTimeStr = jadwalSholat.isya; }
             else { 
-                // Jika sudah lewat Isya, targetnya adalah Imsak besok hari
                 nextSholatName = "Imsak Besok"; 
                 nextSholatTimeStr = jadwalSholat.imsak; 
             }
 
-            // Hitung selisih waktu
             const target = new Date();
             const [tHour, tMin] = nextSholatTimeStr.split(':');
             target.setHours(parseInt(tHour), parseInt(tMin), 0);
             
             if (nextSholatName === "Imsak Besok") {
-                target.setDate(target.getDate() + 1); // Tambah 1 hari jika targetnya besok
+                target.setDate(target.getDate() + 1);
             }
 
-            let selisih = target - now; // Hasil dalam milidetik
+            let selisih = target - now;
 
             let cHours = Math.floor((selisih % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
             let cMinutes = Math.floor((selisih % (1000 * 60 * 60)) / (1000 * 60));
             let cSeconds = Math.floor((selisih % (1000 * 60)) / 1000);
 
-            // Format tampilan dua digit (00:00:00)
             let displayHours = String(cHours).padStart(2, '0');
             let displayMinutes = String(cMinutes).padStart(2, '0');
             let displaySeconds = String(cSeconds).padStart(2, '0');
 
-            document.getElementById('countdown-display').innerText = `Menuju ${nextSholatName} - ${displayHours}:${displayMinutes}:${displaySeconds}`;
+            document.getElementById('countdown-display').innerText = `Menuju Waktu ${nextSholatName} • ${displayHours}:${displayMinutes}:${displaySeconds}`;
             
-            // Efek highlight kotak jadwal sholat terdekat
+            // Highlight jadwal sholat aktif
             document.querySelectorAll('.jadwal-item').forEach(el => el.classList.remove('active'));
             let activeId = 'box-' + nextSholatName.toLowerCase().replace(" besok", "").replace("'", "");
             let activeBox = document.getElementById(activeId);
             if(activeBox) activeBox.classList.add('active');
         }
 
-        // Jalankan fungsi setiap 1 detik
         setInterval(updateClockAndCountdown, 1000);
-        updateClockAndCountdown(); // Jalankan sekali di awal load
+        updateClockAndCountdown();
     </script>
 </body>
 </html>
